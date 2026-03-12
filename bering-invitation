@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annual Business Summit 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --mid: #1a1a1a;
+    --border: rgba(201, 169, 110, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── Noise overlay ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* ─── Top bar ─── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown 0.8s ease both;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 9px;
+    height: 9px;
+    background: var(--white);
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .topbar-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.4);
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 80px);
+  }
+
+  .hero-left {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    animation: fadeLeft 1s ease 0.2s both;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,242,237,0.55);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── Hero Right ─── */
+  .hero-right {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    animation: fadeRight 1s ease 0.4s both;
+  }
+
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual-inner {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,169,110,0.06) 0%, transparent 50%);
+  }
+
+  .circle-deco {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    height: 340px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    animation: slowRotate 40s linear infinite;
+  }
+  .circle-deco::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid rgba(201,169,110,0.12);
+    border-radius: 50%;
+  }
+  .circle-dot {
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .year-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .info-card {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .info-card:last-child { border-right: none; }
+
+  .info-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  /* ─── Divider section ─── */
+  .section-divider {
+    border-top: 1px solid var(--border);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.08);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .agenda-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .agenda-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    font-size: 0.88rem;
+  }
+  .agenda-list li::before {
+    content: '';
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+  .agenda-list li:last-child { border-bottom: none; }
+  .agenda-title { color: var(--white); }
+
+  /* ─── Speakers ─── */
+  .speakers-section {
+    border-top: 1px solid var(--border);
+    padding: 4rem;
+    animation: fadeUp 0.8s ease 0.7s both;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+  }
+  .section-count {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,242,237,0.35);
+  }
+  .speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .speaker-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .speaker-card:hover { transform: translateY(-4px); }
+  .speaker-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .speaker-avatar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(201,169,110,0.12));
+  }
+  .avatar-initials {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.4);
+  }
+  .speaker-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+  }
+  .speaker-role {
+    font-size: 0.72rem;
+    color: rgba(245,242,237,0.45);
+    letter-spacing: 0.05em;
+  }
+  .speaker-company {
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── RSVP ─── */
+  .rsvp-section {
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .rsvp-left {
+    padding: 5rem 4rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .rsvp-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+  .rsvp-left p {
+    color: rgba(245,242,237,0.5);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    max-width: 360px;
+    margin-bottom: 2.5rem;
+  }
+  .deadline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .deadline span { color: rgba(245,242,237,0.45); }
+
+  .rsvp-right {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.4);
+  }
+  .form-group input, .form-group select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.75rem 0;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder { color: rgba(245,242,237,0.2); }
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: #111; color: var(--white); }
+  .submit-btn {
+    margin-top: 1rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── Footer ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: rgba(245,242,237,0.25);
+    letter-spacing: 0.1em;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(201,169,110,0.4);
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slowRotate {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* ─── Success state ─── */
+  .success-msg {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+  }
+  .success-msg .check {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .success-msg h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+  }
+  .success-msg p { font-size: 0.85rem; color: rgba(245,242,237,0.5); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .topbar { padding: 1.5rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { display: none; }
+    .section-divider { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+    .section-number { font-size: 5rem; }
+    .speakers-section { padding: 3rem 2rem; }
+    .speakers-grid { grid-template-columns: repeat(2, 1fr); }
+    .rsvp-section { grid-template-columns: 1fr; }
+    .rsvp-left { padding: 3rem 2rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .rsvp-right { padding: 3rem 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Bering</span>
+  </div>
+  <div class="topbar-tag">Bering × LOTONIN 발표회 · 2026</div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">특별 초대</div>
+    <h1>베트남 뷰티,<br><em>함께</em><br>개척합니다</h1>
+    <p class="hero-desc">베링(Bering)과 첫 번째 스킨케어 브랜드 로토닌(LOTONIN)을 소개합니다. 동남아시아 최대 종합 헬스케어 그룹을 향한 항해, 진정한 파트너를 찾습니다.</p>
+    <div class="cta-row">
+      <button class="btn-secondary" onclick="document.querySelector('.section-divider').scrollIntoView({behavior:'smooth'})">발표 목차 보기</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-inner"></div>
+      <div class="circle-deco"><div class="circle-dot"></div></div>
+      <div class="year-stamp">2026</div>
+    </div>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-label">날짜</div>
+        <div class="info-value">April 25, 2026</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">장소</div>
+        <div class="info-value">Grand InterContinental, Seoul</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agenda -->
+<section class="section-divider">
+  <div class="section-number">01</div>
+  <div>
+    <div class="eyebrow" style="margin-bottom:1.5rem;">일정 안내</div>
+    <ul class="agenda-list">
+      <li><div class="agenda-title">인사 및 오프닝</div></li>
+      <li><div class="agenda-title">발표자 소개 — CEO 김진광 · COO 최준석</div></li>
+      <li><div class="agenda-title">회사 소개 — Bering 헬스케어 그룹</div></li>
+      <li><div class="agenda-title">베링 그룹 장기 타임라인</div></li>
+      <li><div class="agenda-title">파트너십 소개</div></li>
+      <li><div class="agenda-title">브랜드 소개 — LOTONIN</div></li>
+      <li><div class="agenda-title">히어로 제품 — 바쿠치올 세럼</div></li>
+      <li><div class="agenda-title">제품 라인업 확장 로드맵</div></li>
+      <li><div class="agenda-title">Why Vietnam?</div></li>
+      <li><div class="agenda-title">K-뷰티 베트남 성공 사례</div></li>
+      <li><div class="agenda-title">타겟 고객 세그먼트</div></li>
+      <li><div class="agenda-title">마케팅 및 세일즈 전략</div></li>
+      <li><div class="agenda-title">비전 공유 및 맺음말</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Speakers -->
+<section class="speakers-section">
+  <div class="section-header">
+    <h2 class="section-title">발표자 소개</h2>
+    <div class="section-count">01 SPEAKER</div>
+  </div>
+  <div class="speakers-grid" style="grid-template-columns: 280px;">
+    <div class="speaker-card">
+      <div class="speaker-avatar"><div class="avatar-initials">JK</div></div>
+      <div class="speaker-name">김진광</div>
+      <div class="speaker-role">Founder & Chief Executive Officer</div>
+      <div class="speaker-company">Bering Healthcare Group</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Bering</div>
+  <div>© 2026 Bering. All rights reserved.</div>
+  <div>Seoul, Republic of Korea</div>
+</footer>
+
+
+</body>
+</html>
